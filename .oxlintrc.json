@@ -1,0 +1,1 @@
+{ "plugins": ["typescript", "react", "jsx-a11y"], "ignorePatterns": ["dist", ".astro"] }

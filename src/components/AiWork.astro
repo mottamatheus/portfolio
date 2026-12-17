@@ -1,0 +1,19 @@
+---
+import { aiWork } from '../data/site';
+---
+<section id="ai" class="mx-auto box-border max-w-[1280px] px-5 pt-16 pb-2 md:px-10" aria-labelledby="ai-title">
+  <div class="mb-8 flex flex-wrap items-baseline justify-between gap-3">
+    <h2 id="ai-title" class="m-0 font-display text-[52px] leading-[0.9] font-normal uppercase md:text-[64px]">AI work</h2>
+    <p class="m-0 font-serif text-2xl text-accent italic">Models are easy. Making them feel human is the job.</p>
+  </div>
+  <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-4 p-0">
+    {aiWork.map((item) => (
+      <li class="flex min-h-[240px] flex-col gap-3.5 rounded-[18px] border border-rule bg-surface p-[26px]">
+        <span class="eyebrow text-accent">{item.eyebrow}</span>
+        <h3 class="m-0 text-2xl leading-[1.1] font-semibold tracking-[-0.02em]">{item.title}</h3>
+        <p class="m-0 text-[15px] leading-[1.5] text-muted">{item.summary}</p>
+        <span class="mt-auto font-mono text-xs">{item.stack}</span>
+      </li>
+    ))}
+  </ul>
+</section>

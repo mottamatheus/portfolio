@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/portrait.png';
+import { site } from '../data/site';
+---
+<section class="mx-auto flex max-w-[1280px] flex-wrap items-stretch gap-12 px-5 pt-8 pb-[72px] md:px-10 md:pt-12" aria-labelledby="hero-title">
+  <div class="flex min-w-0 flex-[999_1_560px] flex-col justify-between gap-10">
+    <p class="eyebrow m-0 text-accent">{site.role}</p>
+    <h1 id="hero-title" class="m-0 font-serif text-[44px] leading-[1.02] font-normal tracking-[-0.01em] sm:text-[60px] lg:text-[80px]">
+      I build interfaces for <i class="text-accent">the person on the other side</i> — for a bank, Brazil's biggest newsroom and an AI-native sales platform.
+    </h1>
+    <div class="flex flex-wrap gap-3">
+      <a href={site.links.linkedin} rel="me noopener" target="_blank" class="inline-flex min-h-14 items-center rounded-full bg-accent px-7 text-base font-bold text-ink transition-transform hover:scale-[1.03] hover:text-ink">
+        Message me on LinkedIn ↗
+      </a>
+      <a href={`mailto:${site.email}?subject=${encodeURIComponent('Senior Frontend role')}`} class="inline-flex min-h-14 items-center rounded-full border border-[#5C5A55] px-7 text-base font-semibold hover:border-accent">
+        {site.email}
+      </a>
+    </div>
+  </div>
+  <aside class="box-border flex max-w-[400px] flex-[1_1_320px] flex-col gap-5 rounded-[18px] border border-rule bg-surface p-6" aria-label="At a glance">
+    <div class="overflow-hidden rounded-xl bg-surface-2">
+      <Image src={portrait} alt="Matheus Motta" widths={[352, 704]} sizes="(min-width: 1024px) 352px, 90vw" class="block aspect-square w-full object-cover object-top" loading="eager" fetchpriority="high" />
+    </div>
+    <dl class="m-0 grid grid-cols-2 gap-x-3 gap-y-4 text-[15px]">
+      {site.facts.map((f) => (
+        <div>
+          <dt class="font-mono text-[11px] tracking-[0.08em] text-muted uppercase">{f.label}</dt>
+          <dd class="m-0 mt-1">{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="m-0 flex items-center gap-2 text-sm text-muted">
+      <span class="size-2 rounded-full bg-status" aria-hidden="true"></span>{site.status}
+    </p>
+  </aside>
+</section>

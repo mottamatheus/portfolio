@@ -1,0 +1,56 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Masthead from '../../components/Masthead.astro';
+import Footer from '../../components/Footer.astro';
+import OnboardingWizard from '../../components/islands/OnboardingWizard';
+import FunnelDemo from '../../components/islands/FunnelDemo';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('features')).sort((a, b) => a.data.order - b.data.order);
+  return entries.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, nextEntry: entries[(i + 1) % entries.length] },
+  }));
+}
+
+interface Props { entry: CollectionEntry<'features'>; nextEntry: CollectionEntry<'features'> }
+const { entry, nextEntry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<BaseLayout title={`${d.titleLead} ${d.titleItalic} — Matheus Motta`} description={d.summary}>
+  <Masthead />
+  <main id="main" class="mx-auto max-w-[1100px] px-5 pt-10 pb-24 md:px-10">
+    <a href="/#work" class="eyebrow text-muted">← Selected work</a>
+    <div class="eyebrow mt-10 text-accent">{d.eyebrow}</div>
+    <h1 style={`view-transition-name: case-${entry.id}`} class="mt-4 mb-0 text-[44px] leading-none font-semibold tracking-[-0.04em] md:text-[72px]">
+      {d.titleLead} <span class="font-serif font-normal italic">{d.titleItalic}</span>
+    </h1>
+    <p class="mt-6 mb-0 max-w-[720px] text-xl leading-[1.5] text-muted">{d.summary}</p>
+
+    <dl class="mt-10 grid grid-cols-2 gap-6 border-y border-rule py-6 md:grid-cols-4">
+      <div><dt class="eyebrow text-muted">Company</dt><dd class="m-0 mt-2">{d.company}</dd></div>
+      <div><dt class="eyebrow text-muted">Period</dt><dd class="m-0 mt-2">{d.period}</dd></div>
+      <div><dt class="eyebrow text-muted">Role</dt><dd class="m-0 mt-2">{d.role}</dd></div>
+      <div><dt class="eyebrow text-muted">Stack</dt><dd class="m-0 mt-2">{d.stack.join(' · ')}</dd></div>
+    </dl>
+
+    <article class="case-body mt-12 max-w-[720px]">
+      <Content />
+    </article>
+
+    {d.demo === 'wizard' && <section class="mt-12" aria-label="Interactive demo"><OnboardingWizard client:visible /></section>}
+    {d.demo === 'funnel' && <section class="mt-12" aria-label="Interactive demo"><FunnelDemo client:visible /></section>}
+
+    <nav aria-label="Next case study" class="mt-20 border-t border-rule pt-8">
+      <a href={`/work/${nextEntry.id}/`} class="group block">
+        <span class="eyebrow text-muted">Next case study →</span>
+        <span class="mt-3 block text-[32px] leading-tight font-semibold tracking-[-0.03em] group-hover:text-accent md:text-[44px]">
+          {nextEntry.data.titleLead} <span class="font-serif font-normal italic">{nextEntry.data.titleItalic}</span>
+        </span>
+      </a>
+    </nav>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,18 @@
+---
+import { experience } from '../data/site';
+---
+<section id="experience" class="mx-auto box-border max-w-[1280px] px-5 py-[72px] md:px-10" aria-labelledby="experience-title">
+  <h2 id="experience-title" class="m-0 mb-6 font-display text-[52px] leading-[0.9] font-normal uppercase md:text-[64px]">Experience</h2>
+  <ol class="m-0 list-none border-b border-rule p-0">
+    {experience.map((r) => (
+      <li class="grid gap-2 border-t border-rule py-6 text-[17px] md:grid-cols-[180px_minmax(0,1fr)_minmax(0,1.5fr)] md:gap-6">
+        <span class="font-mono text-[13px] text-accent">{r.period}</span>
+        <div>
+          <h3 class="m-0 text-[17px] font-semibold">{r.company}</h3>
+          <p class="m-0 text-muted">{r.title}</p>
+        </div>
+        <p class="m-0 leading-[1.5] text-muted">{r.summary}</p>
+      </li>
+    ))}
+  </ol>
+</section>

@@ -1,0 +1,32 @@
+---
+import { site } from '../data/site';
+const mail = `mailto:${site.email}?subject=${encodeURIComponent('Senior Frontend role')}`;
+---
+<footer id="contact" class="bg-paper text-ink" aria-labelledby="contact-title">
+  <div class="mx-auto box-border max-w-[1280px] px-5 pt-20 pb-10 md:px-10 md:pt-24">
+    <p class="eyebrow m-0 text-[#C2410C]">Contact</p>
+    <h2 id="contact-title" class="m-0 mt-4 font-display text-[clamp(72px,11vw,148px)] leading-[0.88] font-normal tracking-[0.005em] uppercase">
+      Let’s talk
+    </h2>
+    <div class="mt-8 grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+      <p class="m-0 max-w-[46ch] text-xl leading-[1.45] text-stone-1">
+        Open to senior frontend and AI product roles, remote. The fastest way to reach me is a LinkedIn message.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href={site.links.linkedin} rel="me noopener" target="_blank" class="inline-flex min-h-14 items-center rounded-full bg-ink px-7 text-base font-bold text-paper transition-transform hover:scale-[1.03] hover:text-paper">
+          Message me on LinkedIn ↗
+        </a>
+        <a href={mail} class="inline-flex min-h-14 items-center rounded-full border border-ink/30 px-7 text-base font-semibold hover:border-ink hover:text-ink">
+          {site.email}
+        </a>
+      </div>
+    </div>
+    <div class="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-ink/15 pt-6 font-mono text-xs tracking-[0.06em] text-stone-1 uppercase">
+      <span>© 2026 Matheus Motta · Porto Alegre</span>
+      <span class="flex gap-6">
+        <a href={site.links.github} rel="me noopener" target="_blank" class="inline-flex min-h-11 items-center hover:text-ink">GitHub ↗</a>
+        <a href={site.links.linkedin} rel="me noopener" target="_blank" class="inline-flex min-h-11 items-center hover:text-ink">LinkedIn ↗</a>
+      </span>
+    </div>
+  </div>
+</footer>
