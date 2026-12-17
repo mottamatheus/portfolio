@@ -1,11 +1,11 @@
 ---
 order: 3
-eyebrow: "03 — Globo — 2022–26"
+eyebrow: "03 · Globo · 2022 to 2026"
 titleLead: "A CMS behind"
 titleItalic: "400+ apps"
 summary: "Multi-tenant content and API administration for 80+ teams, plus micro-frontends serving 1,000+ daily clients."
 company: "Globo"
-period: "2022–2026"
+period: "2022 to 2026"
 role: "Fullstack Software Engineer"
 stack: ["React", "TypeScript", "Next.js", "Micro-frontends"]
 cover: "../../assets/mockups/globo-cms.png"

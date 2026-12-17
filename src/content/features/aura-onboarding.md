@@ -1,6 +1,6 @@
 ---
 order: 1
-eyebrow: "01 — Aura · AI — 2026"
+eyebrow: "01 · Aura · AI · 2026"
 titleLead: "The onboarding that"
 titleItalic: "thinks in states"
 summary: "LLM-powered onboarding for an AI sales platform: a 5-step state-machine wizard with AI profile extraction and Stripe checkout in the flow, released behind A/B experiments."
@@ -19,7 +19,7 @@ Aura is an AI-native sales platform, and its sign-up was where activation was wo
 
 ## What I built
 
-A five-step onboarding wizard — **Profile → Calendar → Plan → Checkout → Done** — modelled as an explicit state machine instead of a pile of booleans. Every step has named states and allowed transitions, so "can the user go back from checkout?" is a line in a table, not a guess.
+A five-step onboarding wizard, **Profile → Calendar → Plan → Checkout → Done**, modelled as an explicit state machine instead of a pile of booleans. Every step has named states and allowed transitions, so "can the user go back from checkout?" is a line in a table, not a guess.
 
 - **AI profile extraction.** An LLM drafts the business profile from what we already know, so users correct a draft instead of filling a blank form.
 - **Checkout inside the flow.** Stripe runs as one state of the machine, so payment success, failure and retries are ordinary transitions.
@@ -29,4 +29,4 @@ A five-step onboarding wizard — **Profile → Calendar → Plan → Checkout �
 
 Wizards fail at the edges: a back button mid-payment, a refresh on step three, an expired card. Making the states explicit turned those edge cases into design decisions the whole team could read and test.
 
-Try the simplified machine below — it uses the same transition rules.
+Try the simplified machine below. It uses the same transition rules.

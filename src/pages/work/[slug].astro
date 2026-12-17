@@ -20,7 +20,7 @@ const { entry, nextEntry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
 ---
-<BaseLayout title={`${d.titleLead} ${d.titleItalic} — Matheus Motta`} description={d.summary}>
+<BaseLayout title={`${d.titleLead} ${d.titleItalic} · Matheus Motta`} description={d.summary}>
   <Masthead />
   <main id="main" class="mx-auto max-w-[1100px] px-5 pt-10 pb-24 md:px-10">
     <a href="/#work" class="eyebrow text-muted">← Selected work</a>

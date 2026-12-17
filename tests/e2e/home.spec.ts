@@ -7,7 +7,7 @@ test('home renders every section from the mockup', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Matheus Motta' })).toBeVisible();
   await expect(page.getByRole('img', { name: 'Matheus Motta' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Selected work' })).toBeVisible();
-  await expect(page.locator('#work .card')).toHaveCount(3);
+  await expect(page.locator('#work .card')).toHaveCount(4);
   await expect(page.getByRole('region', { name: 'By the numbers' })).toContainText('400+');
   await expect(page.getByRole('heading', { name: 'Experience' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'AI work' })).toBeVisible();

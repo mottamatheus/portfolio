@@ -9,7 +9,7 @@ async function demoReady(page: import('@playwright/test').Page) {
   return demo;
 }
 
-const cases = ['aura-onboarding', 'aura-analytics', 'globo-cms'];
+const cases = ['aura-onboarding', 'aura-analytics', 'globo-cms', 'agi-design-system'];
 const pages = ['/', ...cases.map((c) => `/work/${c}/`)];
 
 for (const path of pages) {

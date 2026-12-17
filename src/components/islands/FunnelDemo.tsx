@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-// Illustrative numbers only — shaped like the mockup, not Aura's real data.
+// Illustrative numbers only, shaped like the mockup, not Aura's real data.
 const stages = [
   { name: 'Sessions', count: 10000, color: 'bg-accent' },
   { name: 'Leads', count: 6400, color: 'bg-accent-2' },

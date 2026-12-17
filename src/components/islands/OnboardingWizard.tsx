@@ -4,7 +4,7 @@ import { allowedEvents, initialState, next, stepOf, type Event, type State } fro
 const steps = ['Profile', 'Calendar', 'Plan', 'Checkout', 'Done'];
 
 const copy: Record<State, { title: string; body: string }> = {
-  profile: { title: 'Tell us about your business', body: 'Pre-filled from what we already know — just correct it.' },
+  profile: { title: 'Tell us about your business', body: 'Pre-filled from what we already know. Just correct it.' },
   calendar: { title: 'Connect your calendar', body: 'So bookings land where you already work.' },
   plan: { title: 'Pick your plan', body: 'Starter or Growth. You can change later.' },
   checkout: { title: 'Checkout', body: 'Stripe runs inside the flow, as one state of the machine.' },
