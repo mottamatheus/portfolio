@@ -23,9 +23,10 @@ test('nav anchors point at real sections', async ({ page }) => {
   }
 });
 
-test('ships no JavaScript', async ({ page }) => {
+test('ships no JavaScript beyond the analytics beacon', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('script[src]')).toHaveCount(0);
+  const srcs = await page.$$eval('script[src]', (s) => s.map((x) => x.getAttribute('src')));
+  expect(srcs.filter((s) => !s?.includes('/_vercel/insights'))).toEqual([]);
 });
 
 test('portrait is optimised (modern format, sized)', async ({ page }) => {

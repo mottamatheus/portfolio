@@ -39,8 +39,11 @@ const d = entry.data;
 
     {d.cover && (
       <figure class="m-0 mt-12">
-        <Image src={d.cover} alt={d.coverAlt ?? ''} widths={[720, 1100, 2200]} sizes="(min-width: 1100px) 1020px, 92vw" class="block h-auto w-full rounded-xl border border-rule" loading="eager" />
-        <figcaption class="eyebrow mt-3 text-muted">Mockup · sample data</figcaption>
+        <a href={d.cover.src} target="_blank" rel="noopener" class="group block">
+          <Image src={d.cover} alt={d.coverAlt ?? ''} widths={[720, 1100, 2200]} sizes="(min-width: 1100px) 1020px, 92vw" class="block h-auto w-full rounded-xl border border-rule" loading="eager" />
+          <span class="sr-only">(opens full size in a new tab)</span>
+        </a>
+        <figcaption class="eyebrow mt-3 text-muted">Mockup · sample data · <span class="md:hidden">Tap</span><span class="hidden md:inline">Click</span> to enlarge</figcaption>
       </figure>
     )}
 

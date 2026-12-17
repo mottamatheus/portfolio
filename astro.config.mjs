@@ -7,6 +7,6 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://matheusmotta.dev',
-  integrations: [react(), mdx(), sitemap()],
+  integrations: [react(), mdx(), sitemap({ lastmod: new Date() })],
   vite: { plugins: [tailwindcss()] },
 });

@@ -6,9 +6,9 @@ import { aiWork } from '../data/site';
     <h2 id="ai-title" class="m-0 font-display text-[52px] leading-[0.9] font-normal uppercase md:text-[64px]">AI work</h2>
     <p class="m-0 font-serif text-2xl text-accent italic">Models are easy. Making them feel human is the job.</p>
   </div>
-  <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-4 p-0">
+  <ul tabindex="0" aria-label="AI projects, scroll sideways for more" class="-mx-5 m-0 flex list-none snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-[repeat(auto-fit,minmax(260px,1fr))] md:overflow-visible md:px-0 md:pb-0">
     {aiWork.map((item) => (
-      <li class="flex min-h-[240px] flex-col gap-3.5 rounded-[18px] border border-rule bg-surface p-[26px]">
+      <li class="flex min-h-[240px] w-[82%] shrink-0 snap-start flex-col gap-3.5 rounded-[18px] border border-rule bg-surface p-[26px] md:w-auto">
         <span class="eyebrow text-accent">{item.eyebrow}</span>
         <h3 class="m-0 text-2xl leading-[1.1] font-semibold tracking-[-0.02em]">{item.title}</h3>
         <p class="m-0 text-[15px] leading-[1.5] text-muted">{item.summary}</p>

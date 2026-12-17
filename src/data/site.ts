@@ -3,7 +3,7 @@ export const site = {
   name: { first: 'Matheus', last: 'Motta' },
   title: 'Matheus Motta · Senior Frontend Engineer',
   description:
-    "Senior Frontend Engineer building AI-native products with React, TypeScript and Next.js. 7 years shipping interfaces for a bank, Brazil's biggest newsroom and an AI sales platform.",
+    "Senior Frontend Engineer building AI-native products with React, TypeScript and Next.js. 7 years of interfaces for a bank, a newsroom and an AI SaaS.",
   issue: 'Vol. 06 · Index 2026',
   status: 'Open to senior roles',
   role: 'Senior Frontend Engineer · AI products',
