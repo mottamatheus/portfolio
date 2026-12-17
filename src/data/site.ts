@@ -13,12 +13,10 @@ export const site = {
     { label: 'Stack', value: 'React · TS · Next.js · LLMs' },
     { label: 'Languages', value: 'PT · EN · ES' },
   ],
-  // TODO(open question): confirm the public email before launch.
   email: 'matheusmottaq@gmail.com',
   links: {
     linkedin: 'https://linkedin.com/in/motta-matheus',
     github: 'https://github.com/mottamatheus',
-    cv: '/cv.pdf',
   },
   skills: [
     'LLM features',
@@ -37,7 +35,6 @@ export const site = {
 
 export type Role = { company: string; title: string; period: string; summary: string };
 
-// TODO(Matheus): confirm titles and dates; add your years at Agi.
 export const experience: Role[] = [
   {
     company: 'Aura',
@@ -47,21 +44,20 @@ export const experience: Role[] = [
   },
   {
     company: 'Globo',
-    title: 'Frontend Engineer',
+    title: 'Fullstack Software Engineer',
     period: '2022 — 2026',
-    summary: 'Built the multi-tenant CMS/CMA platform used by 80+ teams to run 400+ apps, plus micro-frontends serving 1,000+ daily clients.',
+    summary: 'Built the multi-tenant CMS/CMA platform used by 80+ teams to run 400+ apps, moved the frontend to Module Federation micro-frontends serving 1,000+ daily clients, and maintained the shared component libraries behind it.',
   },
   {
     company: 'Agi',
-    title: 'Frontend Engineer',
-    period: 'Before 2022',
-    summary: 'Interfaces for a Brazilian digital bank.',
+    title: 'Frontend Software Engineer',
+    period: '2020 — 2022',
+    summary: "Built the first components of a digital bank's design system with the UX team, documented in Storybook, plus React apps backed by a headless CMS (Contentful).",
   },
 ];
 
 export type AiItem = { eyebrow: string; title: string; summary: string; stack: string };
 
-// TODO(Matheus): confirm both side projects are ready to show.
 export const aiWork: AiItem[] = [
   {
     eyebrow: 'Aura · In production',
@@ -91,7 +87,6 @@ export const aiWork: AiItem[] = [
 
 export type Stat = { value: string; label: string; filled?: boolean };
 
-// TODO(open question): verify each number before launch.
 export const stats: Stat[] = [
   { value: '400+', label: 'apps on the CMS I built at Globo' },
   { value: '80+', label: 'teams using it every day' },

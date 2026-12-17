@@ -61,7 +61,6 @@ test('no dead in-page links', async ({ page }) => {
   await page.goto('/');
   const hrefs = await page.$$eval('a[href^="#"]', (as) => as.map((a) => a.getAttribute('href')));
   for (const internal of await page.$$eval('a[href^="/"]', (as) => [...new Set(as.map((a) => a.getAttribute('href')!))])) {
-    if (internal === '/cv.pdf') continue; // added before launch
     const res = await page.request.get(internal.split('#')[0]);
     expect(res.status(), internal).toBe(200);
   }

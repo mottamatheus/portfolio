@@ -6,7 +6,7 @@ titleItalic: "400+ apps"
 summary: "Multi-tenant content and API administration for 80+ teams, plus micro-frontends serving 1,000+ daily clients."
 company: "Globo"
 period: "2022–2026"
-role: "Frontend Engineer" # TODO(Matheus): confirm your title at Globo
+role: "Fullstack Software Engineer"
 stack: ["React", "TypeScript", "Next.js", "Micro-frontends"]
 ---
 
@@ -26,4 +26,6 @@ A multi-tenant CMS/CMA platform: one administration product that every team conf
 
 When 80 teams are your users, the interface is the contract. Small inconsistencies multiply, so most of the work was in shared components, clear defaults and making the right thing the easy thing.
 
-<!-- TODO(Matheus): add one concrete decision you drove (e.g. a design-system or performance change) and its effect. -->
+## A decision I drove
+
+Moving the frontend to **Module Federation**. Splitting one large frontend into independently deployed micro-frontends meant a team could ship its part without waiting on everyone else's release, and a problem in one part no longer held back the rest. Shared component libraries kept those separate parts looking and behaving like one product.
