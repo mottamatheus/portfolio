@@ -8,6 +8,8 @@ company: "Globo"
 period: "2022–2026"
 role: "Fullstack Software Engineer"
 stack: ["React", "TypeScript", "Next.js", "Micro-frontends"]
+cover: "../../assets/mockups/globo-cms.png"
+coverAlt: "Mockup of the Globo CMS: a team switcher, a table of apps with their APIs and status, and the micro-frontends loaded on the page."
 ---
 
 ## The problem

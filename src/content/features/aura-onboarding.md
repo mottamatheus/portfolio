@@ -9,6 +9,8 @@ period: "2026"
 role: "Senior Software Engineer"
 stack: ["React", "TypeScript", "LLMs", "State machines", "Stripe", "A/B testing"]
 demo: wizard
+cover: "../../assets/mockups/aura-onboarding.png"
+coverAlt: "Mockup of the Aura onboarding wizard: the Profile step with fields drafted by AI, the five steps on the left and the state machine panel on the right."
 ---
 
 ## The problem

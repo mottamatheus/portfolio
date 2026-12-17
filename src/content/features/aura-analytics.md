@@ -9,6 +9,8 @@ period: "2026"
 role: "Senior Software Engineer"
 stack: ["React", "TypeScript", "Data visualization", "AI call analysis", "LLMs"]
 demo: funnel
+cover: "../../assets/mockups/aura-analytics.png"
+coverAlt: "Mockup of Aura Analytics v2: KPI cards, the funnel from sessions to sales, and a heatmap of when people book calls."
 ---
 
 ## The problem
