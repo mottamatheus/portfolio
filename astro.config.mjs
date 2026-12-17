@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://mottamatheus.dev',
+  site: 'https://matheusmotta.dev',
   integrations: [react(), mdx(), sitemap()],
   vite: { plugins: [tailwindcss()] },
 });
