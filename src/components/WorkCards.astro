@@ -15,7 +15,7 @@ const entries = (await getCollection('features')).sort((a, b) => a.data.order - 
           {e.data.titleLead} <span class="font-serif font-normal italic">{e.data.titleItalic}</span>
         </h3>
         <p class:list={['m-0 text-base leading-[1.5]', i === 0 ? 'text-stone-1' : 'text-muted']}>{e.data.summary}</p>
-        <span class="mt-auto font-semibold">Read the case ↗</span>
+        <span class="mt-auto font-semibold">Read the case →</span>
       </a>
     ))}
   </div>

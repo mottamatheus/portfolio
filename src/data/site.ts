@@ -39,19 +39,19 @@ export const experience: Role[] = [
   {
     company: 'Aura',
     title: 'Senior Software Engineer',
-    period: '2026 to now',
+    period: '2026 → Now',
     summary: 'Building an AI-native sales platform. Shipped LLM-powered onboarding with AI profile extraction, AI call analysis across the sales funnel, and an AI assistant grounded in company analytics, plus state machines, Stripe checkout and A/B experiments. Remote.',
   },
   {
     company: 'Globo',
     title: 'Fullstack Software Engineer',
-    period: '2022 to 2026',
+    period: '2022 → 2026',
     summary: 'Built the multi-tenant CMS/CMA platform used by 80+ teams to run 400+ apps, moved the frontend to Module Federation micro-frontends serving 1,000+ daily clients, and maintained the shared component libraries behind it.',
   },
   {
     company: 'Agi',
     title: 'Frontend Software Engineer',
-    period: '2020 to 2022',
+    period: '2020 → 2022',
     summary: "Built the first components of a digital bank's design system with the UX team, documented in Storybook, plus React apps backed by a headless CMS (Contentful).",
   },
 ];

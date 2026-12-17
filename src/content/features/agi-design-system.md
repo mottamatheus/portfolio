@@ -1,11 +1,11 @@
 ---
 order: 4
-eyebrow: "04 · Agi · 2020 to 2022"
+eyebrow: "04 · Agi · 2020 → 2022"
 titleLead: "A design system for"
 titleItalic: "a digital bank"
 summary: "The first components of a digital bank's design system, built with the UX team and documented in Storybook, plus React apps backed by a headless CMS."
 company: "Agi"
-period: "2020 to 2022"
+period: "2020 → 2022"
 role: "Frontend Software Engineer"
 stack: ["React", "Storybook", "Design systems", "Contentful"]
 cover: "../../assets/mockups/agi-design-system.png"
