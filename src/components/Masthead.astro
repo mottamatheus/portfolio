@@ -1,14 +1,15 @@
 ---
+import { site } from '../data/site';
 const nav = [
   { href: '/#work', label: 'Work' },
   { href: '/#ai', label: 'AI', wide: true },
-  { href: '/#experience', label: 'Experience' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/#experience', label: 'Experience', wide: true },
 ];
 ---
 <header class="eyebrow mx-auto flex max-w-[1280px] items-center justify-between gap-3 px-5 py-4 md:px-10 md:py-6">
   <a href="/" class="inline-flex min-h-11 items-center">Matheus Motta</a>
-  <nav aria-label="Primary" class="flex gap-x-3 sm:gap-x-7">
+  <nav aria-label="Primary" class="flex items-center gap-x-3 sm:gap-x-7">
     {nav.map((item) => <a href={item.href} class:list={['min-h-11 min-w-11 items-center justify-center', item.wide ? 'hidden sm:inline-flex' : 'inline-flex']}>{item.label}</a>)}
+    <a href={site.links.linkedin} rel="me noopener" target="_blank" class="inline-flex min-h-11 items-center rounded-full border border-[#5C5A55] px-4 hover:border-accent">Message me ↗</a>
   </nav>
 </header>

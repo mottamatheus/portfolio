@@ -3,15 +3,16 @@ import AxeBuilder from '@axe-core/playwright';
 
 test('home renders every section from the mockup', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('the person on the other side');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('feel human');
   await expect(page.getByRole('link', { name: 'Matheus Motta' })).toBeVisible();
   await expect(page.getByRole('img', { name: 'Matheus Motta' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Selected work' })).toBeVisible();
-  await expect(page.locator('#work .card')).toHaveCount(4);
+  await expect(page.locator('#work .card')).toHaveCount(3);
+  await expect(page.getByRole('navigation', { name: 'Case studies' }).getByRole('link')).toHaveCount(4);
   await expect(page.getByRole('region', { name: 'By the numbers' })).toContainText('400+');
   await expect(page.getByRole('heading', { name: 'Experience' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'AI work' })).toBeVisible();
-  await expect(page.locator('#ai li')).toHaveCount(4);
+  await expect(page.locator('#ai h3')).toHaveCount(4);
   await expect(page.locator('#experience li')).toHaveCount(3);
   await expect(page.locator('#contact')).toContainText('Let’s talk');
 });
@@ -49,13 +50,14 @@ test('no serious accessibility violations', async ({ page }) => {
   expect(bad.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
 });
 
-test('LinkedIn and email are reachable above the fold on a laptop', async ({ page }) => {
+test('LinkedIn and the work are reachable above the fold on a laptop', async ({ page }) => {
   await page.setViewportSize({ width: 1536, height: 695 });
   await page.goto('/');
   const linkedin = page.getByRole('link', { name: /Message me on LinkedIn/ }).first();
   await expect(linkedin).toHaveAttribute('href', /linkedin\.com\/in\/motta-matheus/);
   await expect(linkedin).toBeInViewport();
-  await expect(page.locator('main a[href^="mailto:"]').first()).toBeInViewport();
+  await expect(page.getByRole('link', { name: /See the work/ })).toBeInViewport();
+  await expect(page.locator('a[href^="mailto:"]').first()).toBeAttached();
 });
 
 test('no dead in-page links', async ({ page }) => {

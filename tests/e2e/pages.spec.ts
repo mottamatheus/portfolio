@@ -24,7 +24,7 @@ for (const path of pages) {
 test('each home card opens its case study', async ({ page }) => {
   for (const slug of cases) {
     await page.goto('/');
-    await page.locator(`a.card[href="/work/${slug}/"]`).click();
+    await page.locator(`main a[href="/work/${slug}/"]`).first().click();
     await expect(page).toHaveURL(new RegExp(`/work/${slug}/$`));
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   }
